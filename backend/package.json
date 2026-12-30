@@ -1,0 +1,12 @@
+{
+  "name": "Insights-AI-Backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "MVP: Text-to-SQL to Visualization agent (Express + LangGraph + Prisma + MySQL)"
+}
