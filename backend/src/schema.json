@@ -1,0 +1,43 @@
+{
+  "tables": [
+    { "name": "departments", "columns": [
+      { "name": "id", "type": "int" },
+      { "name": "name", "type": "varchar" }
+    ] },
+    { "name": "doctors", "columns": [
+      { "name": "id", "type": "int" },
+      { "name": "name", "type": "varchar" },
+      { "name": "specialization", "type": "varchar" },
+      { "name": "department_id", "type": "int" }
+    ], "foreignKeys": [
+      { "column": "department_id", "references": "departments(id)" }
+    ] },
+    { "name": "patients", "columns": [
+      { "name": "id", "type": "int" },
+      { "name": "name", "type": "varchar" },
+      { "name": "age", "type": "int" },
+      { "name": "gender", "type": "varchar" },
+      { "name": "phone", "type": "varchar" }
+    ] },
+    { "name": "appointments", "columns": [
+      { "name": "id", "type": "int" },
+      { "name": "patient_id", "type": "int" },
+      { "name": "doctor_id", "type": "int" },
+      { "name": "appointment_date", "type": "datetime" },
+      { "name": "status", "type": "varchar" },
+      { "name": "reason", "type":"varchar" }
+    ], "foreignKeys": [
+      { "column": "patient_id", "references": "patients(id)" },
+      { "column": "doctor_id", "references": "doctors(id)" }
+    ] },
+    { "name": "prescriptions", "columns": [
+      { "name": "id", "type": "int" },
+      { "name": "appointment_id", "type": "int" },
+      { "name": "medicine", "type": "varchar" },
+      { "name": "dosage", "type": "varchar" },
+      { "name": "instructions", "type": "varchar" }
+    ], "foreignKeys": [
+      { "column": "appointment_id", "references": "appointments(id)" }
+    ] }
+  ]
+}
