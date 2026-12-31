@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Department {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  doctors   Doctor[]
+}
+
+model Doctor {
+  id            Int       @id @default(autoincrement())
+  name          String
+  specialization String
+  departmentId  Int
+  department    Department @relation(fields: [departmentId], references: [id])
+  appointments  Appointment[]
+}
+
+model Patient {
+  id         Int       @id @default(autoincrement())
+  name       String
+  age        Int
+  gender     String
+  phone      String
+  appointments Appointment[]
+}
+
+model Appointment {
+  id            Int          @id @default(autoincrement())
+  patientId     Int
+  doctorId      Int
+  appointmentDate DateTime
+  status        String
+  reason        String?
+  patient       Patient      @relation(fields: [patientId], references: [id])
+  doctor        Doctor       @relation(fields: [doctorId], references: [id])
+  prescriptions Prescription[]
+}
+
+model Prescription {
+  id            Int         @id @default(autoincrement())
+  appointmentId Int
+  medicine      String
+  dosage        String?
+  instructions  String?
+  appointment   Appointment @relation(fields: [appointmentId], references: [id])
+}
