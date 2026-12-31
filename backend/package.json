@@ -1,9 +1,11 @@
 {
   "name": "Insights-AI-Backend",
   "version": "1.0.0",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/src/server.js",
+    "prisma": "prisma"
   },
   "keywords": [],
   "author": "",
@@ -26,5 +28,8 @@
     "prisma": "^7.10.1",
     "tsx": "^4.23.18",
     "typescript": "^7.1.2"
+  },
+   "prisma": {
+    "schema": "prisma/schema.prisma"
   }
 }
