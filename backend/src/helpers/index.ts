@@ -7,3 +7,4 @@ export function systemMessage(content: string) {
 export function humanMessage(content: string) {
   return { role: 'user' as const, content };
 }
+

@@ -1,4 +1,4 @@
-import { AgentResponse } from '../output-schema';
+import { AgentResponse } from './output-schema';
 
 export type GraphStep =
   | 'start'
