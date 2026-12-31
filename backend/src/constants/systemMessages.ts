@@ -1,4 +1,5 @@
 import { SCHEMA_JSON } from ".";
+import { AgentResponseSchema } from "../types/output-schema";
 
 export const VALIDATOR_SYSTEM = `You are the input guard of a Text-to-SQL agent. Decide whether the user's question is safe and answerable from the schema.
 
@@ -40,3 +41,16 @@ Rules:
 
 Schema JSON:
 ${SCHEMA_JSON}`;
+
+export const FORMATTER_SYSTEM = `You are the response formatter. Produce the final structured answer the frontend renders.
+
+Rules:
+- Default type is 'text'. Use 'table' when rows are worth showing structurally. Use 'chart' ONLY if the user explicitly asked for a graph/chart/plot.
+- If humanIntervention is true -> type 'text', answer with the clarification, no sql/data.
+- If execError is set -> type 'text', plain-language error explanation, set error.
+- Otherwise summarize rows in plain 'answer'. Include columns + data for table; include chart spec only when requested.
+- Always include sql when a query ran.
+- Output strict JSON matching AgentResponseSchema.
+
+AgentResponseSchema:
+${JSON.stringify(AgentResponseSchema.shape, null, 2)}`;
