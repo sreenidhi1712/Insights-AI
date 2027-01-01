@@ -15,21 +15,21 @@
     "@langchain/core": "^1.5.7",
     "@langchain/langgraph": "^1.8.2",
     "@langchain/openai": "^1.9.1",
-    "@prisma/client": "^7.10.1",
+    "@prisma/client": "^5.22.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "prisma": "^5.22.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
-    "prisma": "^7.10.1",
     "tsx": "^4.23.18",
     "typescript": "^7.1.2"
   },
-   "prisma": {
+  "prisma": {
     "schema": "prisma/schema.prisma"
   }
 }
