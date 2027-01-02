@@ -3,6 +3,7 @@ import { ChatMessage } from '../types';
 import { useCallback, useState } from 'react';
 import { askQuestion } from '../services/api';
 import InputBox from './InputBox';
+import Message from './Message';
 
 function Chat() {
 
@@ -63,10 +64,16 @@ function Chat() {
         </Typography>
       </Paper>
 
-      <Box>
-        Handle list of ai and human messages here along with with ui for the questions asked
+     <Box sx={{ flex: 1, minHeight: 0, overflow: 'auto', pb: 2, mx: 'auto', maxWidth: 900 }}>
+        {messages.length === 0 && (
+          <Box sx={{ textAlign: 'center', mt: 10, color: 'text.secondary' }}>
+            <Typography variant="body2">Start by asking a question about your data.</Typography>
+          </Box>
+        )}
+        {messages.map((msg) => (
+          <Message key={msg.id} message={msg} />
+        ))}
       </Box>
-
       <InputBox onAsk={handleAsk} loading={loading} />
     </Container>
   )
