@@ -1,4 +1,4 @@
-# Insights-AI Monorepo
+# Insights-AI MVP
 
 > **Natural-language data insights for any business database — MVP stage.**  
 > A full-stack Text-to-SQL agent that lets clinic/hospital staff (and any business with their own database) ask questions about their data in plain English and get answers back as text, tables, or charts.
